@@ -65,7 +65,7 @@ Dsh 组装提示词 → emit system-prompt/assemble（assembly 可变，返回�
 ## 安装
 
 ```bash
-dsh plugin --profile web add github:windy-0-0/dsh-prompt-injector
+dsh plugin --profile web add github:Mizar-Silexeth/dsh-prompt-injector
 ```
 
 装完**重启** `dsh web`（bundle 型插件的客户端模块在进程启动时组装一次），
