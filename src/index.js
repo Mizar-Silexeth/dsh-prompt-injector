@@ -87,7 +87,7 @@ function originOf(name) {
   if (name.startsWith('ui:')) return '界面层（ui）'
   if (name.startsWith('context:')) return '上下文（context）'
   if (name.includes('memgas') || name.startsWith('memory')) return 'memgas 记忆系统'
-  if (name.includes('injector')) return 'dsh-super-injector'
+  if (name.includes('injector')) return 'plugin-injector'
   return '其它/第三方插件'
 }
 
@@ -124,7 +124,7 @@ async function assembleUnfiltered(ctx, sessionId) {
 const KIND_INFO = {
   'skill-catalog': { title: '技能目录（skill-catalog）', what: '告诉模型本会话有哪些「技能」可用（技能=可复用的任务指令包），并指示它在任务匹配时先调用 skill 工具加载。', why: '模型不知道有哪些技能就不会用；但它只给摘要，正文要加载后才进上下文。' },
   'agent-instructions': { title: '工作区规则（AGENTS.md 等）', what: '把工作区/主目录里的 AGENTS.md、CLAUDE.md 等指令文件的内容整段注入。', why: '让模型遵守你写的项目规则；内容多长就注入多长，是常见的"每轮固定开销"。' },
-  'plugin': { title: '插件注入（运行时上下文 / 记忆 / 回调等）', what: '插件通过会话消息注入的内容：运行时上下文快照（如 dsh-super-injector 的环境说明）、长期记忆召回（memgas）、后台任务通知、压缩检查点等。', why: '这类注入以**普通用户消息**形式进入会话，历史里会一直保留。' },
+  'plugin': { title: '插件注入（运行时上下文 / 记忆 / 回调等）', what: '插件通过会话消息注入的内容：运行时上下文快照（如 plugin-injector 的环境说明）、长期记忆召回（memgas）、后台任务通知、压缩检查点等。', why: '这类注入以**普通用户消息**形式进入会话，历史里会一直保留。' },
   'goal': { title: '目标状态通知（goal）', what: '会话目标的状态变化（创建/完成/被阻塞）通知。', why: '让模型知道长期目标进展。' },
   'agent-message': { title: '子代理消息', what: '子代理回传给父会话的消息。', why: '父会话需要看到子代理的产出。' },
   'subagent-settled': { title: '子代理结束通知', what: '某个子代理运行结束的通知。', why: '让父会话知道可以收敛。' },
